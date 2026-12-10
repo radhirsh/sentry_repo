@@ -30,6 +30,24 @@ and streams every model call, tool call, token and rupee of cost to <b>Sentry Ag
 
 ---
 
+## 🎬 Demo
+
+A real run, recorded with Playwright (`scripts/record_demo.py`): upload a Form 16 → pypdf + rules + AI parse → the agent compares regimes and recommends a form while the live trace fills in. The model is gemma4:12b on a laptop CPU, so the MP4 is **sped up 8×** and the GIF **24×**.
+
+<p align="center"><img src="docs/demo/itr-desk-demo.gif" alt="ITR Desk demo" width="100%"></p>
+
+▶️ Full quality: [docs/demo/itr-desk-demo.mp4](docs/demo/itr-desk-demo.mp4)
+
+### In Sentry (real screenshots from project `itr-desk`)
+
+| The broken tool call, caught | The same run in Agent Activity |
+|---|---|
+| ![invalid_tool_input span](docs/images/sentry-trace-broken-call-detail.png) | ![Agent Activity timeline](docs/images/sentry-trace-agent-activity.png) |
+| **AI Agents Overview dashboard** | **Conversations: one per eval case** |
+| ![AI Agents dashboard](docs/images/sentry-agents-dashboard.png) | ![Conversations](docs/images/sentry-conversations.png) |
+
+---
+
 ## 🏔️ Why this exists
 
 Every year more than **8 crore** Indians file an income-tax return. For a salaried person a single
