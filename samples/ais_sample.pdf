@@ -1,0 +1,47 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 850 >>
+stream
+BT
+/F1 8 Tf
+11 TL
+40 800 Td
+(SAMPLE - FICTITIOUS DATA) Tj T*
+(Annual Information Statement \(AIS\)) Tj T*
+(PAN: ABCDE1234F      Financial Year: 2025-26      Assessment Year: 2026-27) Tj T*
+(Part B1 - Information relating to tax deducted or collected at source) Tj T*
+(SFT-016 Interest from savings bank                 Reported value   12,450.00) Tj T*
+(SFT-016 Interest from deposits                     Reported value   48,000.00) Tj T*
+(SFT-015 Dividend                                   Reported value    6,500.00) Tj T*
+(Part B3 - Sale of securities and units of mutual fund) Tj T*
+(Short term capital gains on listed equity \(111A\)   Reported value   85,000.00) Tj T*
+(Long term capital gains on listed equity \(112A\)    Reported value 2,10,000.00) Tj T*
+(Total TDS                                                           6,045.00) Tj T*
+ET
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000000338 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1239
+%%EOF
