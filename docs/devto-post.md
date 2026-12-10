@@ -34,12 +34,12 @@ You can ask a chatbot, but a plain LLM **guesses tax math**. ITR Desk doesn't gu
 
 ```bash
 git clone https://github.com/radhirsh/sentry_repo && cd sentry_repo
-python -m venv .venv && .venv\Scripts\activate      # source .venv/bin/activate on macOS/Linux
+python -m venv .venv && .venv\Scripts\activate  # Windows
 pip install -r requirements.txt
 ollama pull gemma4:12b
-cp .env.example .env                                  # add SENTRY_DSN, set ITR_BACKEND=ollama
-python manage.py make_sample_docs                     # fictitious Form 16 / AIS PDFs
-python manage.py runserver                            # open http://127.0.0.1:8000
+cp .env.example .env                  # add SENTRY_DSN, ITR_BACKEND=ollama
+python manage.py make_sample_docs     # fictitious Form 16 / AIS PDFs
+python manage.py runserver            # http://127.0.0.1:8000
 ```
 
 ## Code
@@ -59,11 +59,11 @@ sentry_sdk.init(
     dsn=os.environ["SENTRY_DSN"],
     traces_sample_rate=1.0,
     data_collection={
-        "gen_ai": {"inputs": True, "outputs": True},  # prompts + replies -> Conversations view
-        "mcp": {"inputs": True, "outputs": True},     # tool args/results on MCP server spans
-        "http_bodies": [],                            # never attach raw request bodies (PII, see below)
+        "gen_ai": {"inputs": True, "outputs": True},  # -> Conversations
+        "mcp": {"inputs": True, "outputs": True},     # MCP tool I/O
+        "http_bodies": [],                            # no raw bodies (PII)
     },
-    before_send=sentry_before_send,                   # masks PAN/Aadhaar in every event
+    before_send=sentry_before_send,                   # mask PAN/Aadhaar
     integrations=[MCPIntegration()],
 )
 ```
@@ -71,11 +71,11 @@ sentry_sdk.init(
 Every question becomes **one trace** with this shape:
 
 ```
-invoke_agent ITR Desk                  gen_ai.invoke_agent   ← conversation id, model, tool definitions, total cost
-├── chat gemma4:12b                    gen_ai.chat           ← auto: tokens in/out/cached, streamed reply
-├── execute_tool compare_regimes       gen_ai.execute_tool   ← arguments, result, error.type if invalid
-│   └── tools/call compare_regimes     mcp.server            ← in the MCP server process, same trace id
-├── chat gemma4:12b                    gen_ai.chat
+invoke_agent ITR Desk              ← conversation id, model, tools, cost
+├── chat gemma4:12b                ← auto: tokens in/out/cached
+├── execute_tool compare_regimes   ← args, result, error.type
+│   └── tools/call compare_regimes ← MCP server, same trace
+├── chat gemma4:12b
 └── ...
 ```
 
@@ -83,11 +83,11 @@ The root span is ours. We open it with `parent_span=None` inside a fresh isolati
 
 ```python
 with sentry_sdk.isolation_scope():
-    sentry_sdk.new_trace()                                  # one trace per run (more on why below)
-    sentry_sdk.ai.set_conversation_id(conversation_id)      # powers the Conversations view
+    sentry_sdk.new_trace()                              # one trace per run
+    sentry_sdk.ai.set_conversation_id(conversation_id)  # Conversations view
     with sentry_sdk.start_span(
         name=f"invoke_agent {AGENT_NAME}",
-        parent_span=None,                                   # outlive Django's request span while streaming
+        parent_span=None,       # outlive the request span
         attributes={
             "sentry.op": OP.GEN_AI_INVOKE_AGENT,
             "gen_ai.agent.name": AGENT_NAME,
@@ -110,7 +110,7 @@ Where each signal shows up in Sentry:
 | Eval scores | `itr.eval.*` attributes on each case's trace, filterable by `itr.eval.run_id` |
 | Multi-turn chats | **Conversations**, via `gen_ai.conversation.id` |
 
-**The MCP trick:** a tool call that crosses into another process normally starts a new, disconnected trace. Our MCP client sends `sentry-trace` and `baggage` in the request's `_meta`, and a small middleware in the server continues the trace before Sentry's own MCP middleware runs. The result is one waterfall spanning two processes.
+**The MCP trick:** a tool call that crosses into another process normally starts a new, disconnected trace. Our MCP client sends `sentry-trace` and `baggage` in the request's `_meta`, and a small middleware in the server continues the trace before Sentry's own MCP middleware runs. The result, verified in our test suite, is one waterfall spanning two processes.
 
 ## What the Traces Showed
 
