@@ -4,3 +4,7 @@ __pycache__/
 .env
 db.sqlite3
 var/
+
+# demo recording: raw capture is huge; commit only the encoded mp4/gif
+docs/demo/_raw/
+docs/demo/*-raw.webm
