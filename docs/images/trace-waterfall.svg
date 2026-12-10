@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" font-family="Segoe UI, Inter, Helvetica, Arial, sans-serif">
+  <!-- Real span timings from Sentry trace 3691f8003ac7459bae3582483705fc93 (gemma4:12b on Ollama, CPU). Scale: 445 s = 760 px. -->
+  <defs>
+    <linearGradient id="m" x1="0" x2="1"><stop offset="0" stop-color="#7b6bff"/><stop offset="1" stop-color="#a99dff"/></linearGradient>
+    <linearGradient id="h" x1="0" x2="1"><stop offset="0" stop-color="#3a4a8a"/><stop offset="1" stop-color="#58a6ff"/></linearGradient>
+    <linearGradient id="a" x1="0" x2="1"><stop offset="0" stop-color="#ffb547"/><stop offset="1" stop-color="#ffd28f"/></linearGradient>
+  </defs>
+  <rect width="1100" height="430" rx="18" fill="#0b1024"/>
+  <text x="30" y="40" font-size="20" font-weight="700" fill="#e8ecff">A real ITR Desk trace in Sentry</text>
+  <text x="30" y="64" font-size="13" fill="#8f9bc4">gemma4:12b on a laptop CPU · 3 model calls · 3 tool calls (1 broken, auto-repaired) · 6,980 input / 761 output tokens · 444.9 s</text>
+  <g font-size="12" font-family="Consolas, monospace">
+    <!-- axis -->
+    <g fill="#5f6a94"><text x="300" y="98">0 s</text><text x="490" y="98">111 s</text><text x="680" y="98">222 s</text><text x="870" y="98">334 s</text><text x="1030" y="98">445 s</text></g>
+    <g stroke="#94a3ff" stroke-opacity=".12"><path d="M300 104V400M490 104V400M680 104V400M870 104V400M1060 104V400"/></g>
+
+    <text x="30" y="128" fill="#e8ecff">invoke_agent ITR Desk</text>
+    <rect x="300" y="117" width="760" height="16" rx="4" fill="url(#a)"/>
+
+    <text x="46" y="160" fill="#c3bbff">chat gemma4:12b  #1</text>
+    <rect x="301" y="149" width="353" height="16" rx="4" fill="url(#m)"/>
+    <text x="662" y="161" fill="#8f9bc4">206.7 s · in 1,816 / out 266</text>
+    <text x="62" y="186" fill="#8f9bc4">http.client POST</text>
+    <rect x="301" y="176" width="297" height="10" rx="3" fill="url(#h)"/>
+    <text x="606" y="186" fill="#5f6a94">174.0 s to first byte</text>
+
+    <text x="46" y="216" fill="#ffb3c0">execute_tool compare_regimes</text>
+    <rect x="654" y="205" width="4" height="16" rx="2" fill="#ff5d7a"/>
+    <text x="666" y="217" fill="#ff8aa0">error · invalid_tool_input: profile missing 6 fields</text>
+    <text x="46" y="244" fill="#8ff5ea">execute_tool recommend_itr_form</text>
+    <rect x="654" y="233" width="4" height="16" rx="2" fill="#2fd4c2"/>
+    <text x="666" y="245" fill="#8f9bc4">ok · ITR-1 (Sahaj)</text>
+
+    <text x="46" y="274" fill="#c3bbff">chat gemma4:12b  #2</text>
+    <rect x="654" y="263" width="146" height="16" rx="4" fill="url(#m)"/>
+    <text x="808" y="275" fill="#8f9bc4">85.4 s · in 2,216 / out 183</text>
+
+    <text x="46" y="304" fill="#8ff5ea">execute_tool compare_regimes</text>
+    <rect x="800" y="293" width="4" height="16" rx="2" fill="#2fd4c2"/>
+    <text x="812" y="305" fill="#8f9bc4">ok · retry with full profile</text>
+
+    <text x="46" y="334" fill="#c3bbff">chat gemma4:12b  #3</text>
+    <rect x="800" y="323" width="260" height="16" rx="4" fill="url(#m)"/>
+    <text x="700" y="335" fill="#8f9bc4" text-anchor="end">152.0 s · in 2,948 / out 312</text>
+    <text x="46" y="358" fill="#8f9bc4">http.client POST</text>
+    <rect x="800" y="348" width="89" height="10" rx="3" fill="url(#h)"/>
+    <text x="896" y="358" fill="#5f6a94">52 s + ~100 s streaming</text>
+  </g>
+  <text x="30" y="400" font-size="12" fill="#5f6a94">Source: Sentry span data for trace 3691f800…, read back through the Sentry API. 4,028 of 6,980 input tokens were served from Ollama's prompt cache.</text>
+</svg>
