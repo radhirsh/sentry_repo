@@ -36,7 +36,7 @@ A real run, recorded with Playwright (`scripts/record_demo.py`): upload a Form 1
 
 <p align="center"><img src="docs/demo/itr-desk-demo.gif" alt="ITR Desk demo" width="100%"></p>
 
-▶️ Full quality: [docs/demo/itr-desk-demo.mp4](docs/demo/itr-desk-demo.mp4)
+▶️ Watch on YouTube: https://youtu.be/aOb7mUqsJgw · Full quality file: [docs/demo/itr-desk-demo.mp4](docs/demo/itr-desk-demo.mp4)
 
 ### In Sentry (real screenshots from project `itr-desk`)
 
