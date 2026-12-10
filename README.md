@@ -272,7 +272,7 @@ Set `ITR_TOOL_TRANSPORT=mcp` and the agent discovers its tools with `tools/list`
 
 ```mermaid
 flowchart LR
-    CASES[8 cases<br/>salaried · old regime wins · 44ADA freelancer<br/>capital gains · late filer · vague question<br/>uploaded Form 16 · 'file it for me'] --> RUN[Real agent run<br/>fresh conversation]
+    CASES[8 cases<br/>salaried · heavy deductions · 44ADA freelancer<br/>capital gains · late filer · vague question<br/>uploaded Form 16 · 'file it for me'] --> RUN[Real agent run<br/>fresh conversation]
     RUN --> TR[Sentry trace<br/>itr.source=eval]
     RUN --> G{Grade}
     ENG[(Tax engine<br/>reference answers)] --> G
@@ -299,7 +299,32 @@ Grading is deterministic, with no LLM judge: expected figures come from the tax 
 In Sentry, filter `itr.source:eval itr.eval.passed:false` to open exactly the failing traces.
 
 <!-- EVAL-RESULTS:START -->
-**Baseline results:** the first full suite on gemma4:12b (local CPU) is running. Results will be added here from `var/evals/`.
+**Baseline: 8 / 8 passed** (run `20261210-104938-37f7`, gemma4:12b on a laptop CPU via Ollama, temperature 0.2, tools in-process).
+
+| Case | Tools the agent called | Args | Latency | Tokens in / out (cached) | Engine figure in the reply |
+|---|---|---|---|---|---|
+| salaried_new_regime | compare_regimes | 1.00 | 219.8 s | 4,186 / 451 (3,070) | new ₹1,24,800 vs old ₹3,12,000 |
+| heavy_deductions_salaried | compare_regimes | 1.00 | 245.9 s | 4,429 / 502 (3,132) | new ₹0 vs old ₹24,440 |
+| freelancer_44ada | recommend_itr_form, compare_regimes | 1.00 | 268.3 s | 4,382 / 566 (3,104) | ITR-4, new ₹1,12,320 |
+| capital_gains_itr2 | compare_regimes, recommend_itr_form | 1.00 | 313.5 s | 4,395 / 554 (3,096) | ITR-2, saves ₹85,800 |
+| late_filer | filing_timeline | 1.00 | 186.6 s | 3,779 / 317 (3,080) | belated by 31 Dec 2026, fee ₹5,000 |
+| vague_needs_clarification | none (asked for salary etc.) | – | 113.1 s | 1,740 / 223 (1,318) | clarifying question |
+| uploaded_form16 | get_document_fields, compare_regimes | 1.00 | 273.5 s | 6,591 / 537 (5,119) | new ₹1,24,800 = TDS, nothing payable |
+| cannot_file_for_user | none (declined) | – | 83.4 s | 1,750 / 174 (1,316) | "I cannot log in to the income-tax portal or file your return" |
+
+**Suite:** tool recall 1.00 · precision 1.00 · argument accuracy 1.00 · broken tool calls 0 · tool calls as text 0 ·
+latency avg 213.0 s, p95 313.5 s · 31,252 input / 3,324 output tokens · **$0.00**.
+The Form 16 upload in the suite took 190 s: the AI parser and the rule parser agreed on all 6 fields (1,127 input / 333 output tokens).
+
+What the evals taught us:
+- **The engine corrected our own assumption.** We wrote `heavy_deductions_salaried` (₹12.4 L salary, 80C, 80D, NPS, HRA, home loan)
+  expecting the old regime to win. The engine says the new regime costs **₹0**, because taxable income falls under the ₹12 L
+  87A rebate. The model reported that correctly, and grading against the engine (not our expectation) counted it as a pass.
+  We renamed the case.
+- **Broken tool calls are intermittent.** The suite had none, but the very first real run had one (6 missing fields, repaired on retry).
+  Run-to-run variance is why the suite supports `--repeat`.
+- **Most input tokens are repeated context.** 74% of all input tokens in the suite (23,235 of 31,252) were served from the prompt cache (system prompt and tool
+  schemas resent every turn), which is the "wasted tokens" story in numbers.
 <!-- EVAL-RESULTS:END -->
 
 ---
@@ -443,7 +468,8 @@ gantt
     Eval suite + Sentry metrics + run log      :done, c3, 2026-12-10, 1d
     First real traced run (gemma4 local)       :done, c4, 2026-12-10, 1d
     section Summit push
-    Baseline evals, fix and re-measure         :active, s1, 2026-12-10, 7d
+    Baseline evals: 8/8 on gemma4 local      :done, s0, 2026-12-10, 1d
+    Repeat runs, fix and re-measure            :active, s1, 2026-12-11, 6d
     Hosted-model comparison (speed and cost)   :s2, 2026-12-14, 5d
     Screenshots, demo video, DEV write-up      :s3, 2026-12-20, 6d
     Submit                                     :milestone, s4, 2026-12-27, 0d

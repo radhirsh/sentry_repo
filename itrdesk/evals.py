@@ -51,7 +51,7 @@ CASES = [
         "expect_regime": True, "expect_tax": True,
     },
     {
-        "id": "salaried_old_regime_wins",
+        "id": "heavy_deductions_salaried",
         "message": "Salary 12,40,000. HRA exemption works out to 2,10,000. I invest 1.5 lakh under 80C, pay "
                    "25,000 health insurance (80D), 50,000 in NPS under 80CCD(1B) and 2 lakh home-loan interest "
                    "on the flat I live in. I'm 40. Which regime is better and by how much?",
