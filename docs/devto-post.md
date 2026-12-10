@@ -24,7 +24,7 @@ You can ask a chatbot, but a plain LLM **guesses tax math**. ITR Desk doesn't gu
 
 🎬 **One continuous real run, recorded with Playwright:** upload a Form 16, have it parsed by pypdf and AI, then have the agent compare regimes and recommend a form while the live trace fills in. Nothing is mocked. The model is a 12B open-weight model on a laptop CPU, so the MP4 is **sped up 8×** (a red badge says so in the corner) and the GIF below **24×**.
 
-<!-- 📌 Upload docs/demo/itr-desk-demo.mp4 to YouTube, then replace this line with:  {% embed https://www.youtube.com/watch?v=YOUR_ID %} -->
+{% embed https://www.youtube.com/watch?v=aOb7mUqsJgw %}
 
 ![ITR Desk demo: Form 16 upload, AI parsing, agent run with live trace](https://raw.githubusercontent.com/radhirsh/sentry_repo/main/docs/demo/itr-desk-demo.gif)
 
